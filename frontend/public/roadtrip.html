@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE BIG ONE — 21 Days Across Europe</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:     #0A0A0A;
+      --yellow:    #FFE600;
+      --white:     #FFFFFF;
+      --grey:      #666666;
+      --mid-grey:  #999999;
+      --dark:      #131313;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ─── HERO ──────────────────────────────────────────────── */
+    #hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 40%, rgba(255,230,0,0.06) 0%, transparent 70%),
+        radial-gradient(ellipse at center, #111 0%, #0A0A0A 100%);
+    }
+
+    #hero-noise {
+      position: absolute;
+      inset: 0;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding: 0 24px;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.35em;
+      color: var(--yellow);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(6rem, 20vw, 20rem);
+      line-height: 0.82;
+      letter-spacing: -0.01em;
+      color: var(--white);
+    }
+
+    .hero-title .accent { color: var(--yellow); }
+
+    .hero-rule {
+      width: 2px;
+      height: 40px;
+      background: var(--yellow);
+      margin: 2rem auto;
+      opacity: 0.5;
+    }
+
+    .hero-sub {
+      font-size: clamp(0.65rem, 1.4vw, 0.85rem);
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--mid-grey);
+    }
+
+    .hero-date {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      letter-spacing: 0.08em;
+      color: var(--white);
+      margin-top: 0.5rem;
+    }
+
+    .hero-date .sep { color: var(--yellow); margin: 0 0.4em; }
+
+    .scroll-cta {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--grey);
+      text-decoration: none;
+      white-space: nowrap;
+      animation: bob 2.2s ease-in-out infinite;
+    }
+
+    .scroll-cta::after { content: ' ↓'; color: var(--yellow); }
+
+    @keyframes bob {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(7px); }
+    }
+
+    /* ─── STATS BAR ─────────────────────────────────────────── */
+    #stats {
+      background: var(--yellow);
+      display: flex;
+      justify-content: center;
+    }
+
+    .stat {
+      flex: 1;
+      max-width: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2.2rem 1rem;
+      border-right: 2px solid rgba(0,0,0,0.12);
+    }
+
+    .stat:last-child { border-right: none; }
+
+    .stat-n {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      color: var(--black);
+      line-height: 1;
+    }
+
+    .stat-l {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(0,0,0,0.5);
+      margin-top: 0.2rem;
+    }
+
+    /* ─── MAP SECTION ───────────────────────────────────────── */
+    #map-section {
+      background: var(--black);
+      padding-top: 6rem;
+    }
+
+    .sec-head {
+      text-align: center;
+      padding: 0 2rem 3rem;
+    }
+
+    .sec-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 0.75rem;
+    }
+
+    .sec-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 7vw, 6rem);
+      letter-spacing: 0.02em;
+      line-height: 1;
+    }
+
+    .sec-sub {
+      font-size: 0.88rem;
+      color: var(--grey);
+      margin-top: 0.6rem;
+      font-style: italic;
+      font-weight: 300;
+    }
+
+    #map {
+      width: 100%;
+      height: 68vh;
+      min-height: 480px;
+      background: #0d0d0d;
+    }
+
+    .map-hint {
+      text-align: center;
+      padding: 1.2rem;
+      font-size: 0.62rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--grey);
+    }
+
+    /* ─── MARKERS ───────────────────────────────────────────── */
+    .m-wrap {
+      width: 36px;
+      height: 36px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .m-dot {
+      width: 12px;
+      height: 12px;
+      background: var(--yellow);
+      border-radius: 50%;
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      transition: transform 0.2s;
+    }
+
+    .m-ring {
+      width: 32px;
+      height: 32px;
+      border: 2px solid var(--yellow);
+      border-radius: 50%;
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation: pulse-ring 2.4s ease-out infinite;
+    }
+
+    .m-wrap:hover .m-dot { transform: translate(-50%, -50%) scale(1.4); }
+
+    @keyframes pulse-ring {
+      0%   { transform: translate(-50%, -50%) scale(0.7); opacity: 0.9; }
+      100% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; }
+    }
+
+    .m-depart .m-dot { background: var(--white); width: 14px; height: 14px; }
+    .m-depart .m-ring { border-color: var(--white); }
+
+    /* ─── ROUTE STRIP ───────────────────────────────────────── */
+    #route-strip {
+      background: var(--dark);
+      border-top: 1px solid #1e1e1e;
+      border-bottom: 1px solid #1e1e1e;
+      padding: 4rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+    }
+
+    .rc {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.1rem, 2.5vw, 2rem);
+      letter-spacing: 0.05em;
+      color: var(--mid-grey);
+      transition: color 0.2s;
+    }
+
+    .rc.hl { color: var(--yellow); }
+
+    .ra {
+      font-size: 0.9rem;
+      color: #333;
+      margin: 0 0.7rem;
+    }
+
+    .ra.ferry {
+      font-size: 1.1rem;
+      color: var(--yellow);
+      opacity: 0.6;
+    }
+
+    /* ─── STOP OVERLAY ──────────────────────────────────────── */
+    #overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      pointer-events: none;
+      display: flex;
+      align-items: stretch;
+    }
+
+    #overlay.open { pointer-events: all; }
+
+    #ov-bg {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0);
+      transition: background 0.3s;
+    }
+
+    #overlay.open #ov-bg { background: rgba(0,0,0,0.65); }
+
+    #panel {
+      position: absolute;
+      right: 0; top: 0; bottom: 0;
+      width: min(560px, 100vw);
+      background: var(--black);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateX(100%);
+      border-left: 1px solid #1c1c1c;
+    }
+
+    #panel-img-wrap {
+      width: 100%;
+      height: 42%;
+      min-height: 220px;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+      background: #111;
+    }
+
+    #panel-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 6s ease;
+    }
+
+    #panel.open #panel-img { transform: scale(1.05); }
+
+    #panel-img-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 50%, var(--black) 100%);
+    }
+
+    #panel-close {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      width: 40px; height: 40px;
+      background: rgba(10,10,10,0.8);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--white);
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    #panel-close:hover {
+      background: var(--yellow);
+      border-color: var(--yellow);
+      color: var(--black);
+    }
+
+    #panel-body {
+      flex: 1;
+      padding: 1.75rem 2.25rem 2.25rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    #panel-leg {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--yellow);
+    }
+
+    #panel-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 9vw, 5rem);
+      line-height: 0.88;
+      letter-spacing: 0.01em;
+      color: var(--white);
+    }
+
+    #panel-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      padding-top: 0.25rem;
+    }
+
+    #panel-list li {
+      font-size: 0.9rem;
+      font-weight: 300;
+      line-height: 1.5;
+      color: rgba(255,255,255,0.8);
+      padding-left: 1.5rem;
+      position: relative;
+    }
+
+    #panel-list li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--yellow);
+      font-size: 0.75rem;
+      top: 0.05em;
+    }
+
+    #panel-vibe {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--black);
+      background: var(--yellow);
+      padding: 0.45rem 1rem;
+      align-self: flex-start;
+      margin-top: auto;
+    }
+
+    /* ─── FOOTER ────────────────────────────────────────────── */
+    #footer {
+      background: var(--black);
+      text-align: center;
+      padding: 6rem 2rem 5rem;
+      border-top: 1px solid #161616;
+    }
+
+    .ft-line {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1rem, 2.5vw, 1.6rem);
+      letter-spacing: 0.12em;
+      color: var(--grey);
+      line-height: 1.6;
+    }
+
+    .ft-line .y { color: var(--yellow); }
+
+    .ft-quote {
+      font-size: 0.95rem;
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(255,255,255,0.3);
+      margin-top: 2rem;
+      letter-spacing: 0.02em;
+    }
+
+    .ft-big {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 14vw, 12rem);
+      color: #141414;
+      line-height: 1;
+      margin-top: 2.5rem;
+      letter-spacing: 0.01em;
+      user-select: none;
+    }
+
+    /* ─── LEAFLET OVERRIDES ─────────────────────────────────── */
+    .leaflet-container        { background: #0d0d0d !important; }
+    .leaflet-control-attribution { display: none !important; }
+    .leaflet-control-zoom a  {
+      background: #1a1a1a !important;
+      color: var(--white) !important;
+      border-color: #2a2a2a !important;
+    }
+    .leaflet-control-zoom a:hover {
+      background: #252525 !important;
+    }
+
+    /* ─── SCROLLBAR ─────────────────────────────────────────── */
+    ::-webkit-scrollbar       { width: 3px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--yellow); border-radius: 2px; }
+
+    /* ─── RESPONSIVE ────────────────────────────────────────── */
+    @media (max-width: 600px) {
+      #stats    { flex-wrap: wrap; }
+      .stat     { min-width: 50%; max-width: none; border-bottom: 2px solid rgba(0,0,0,0.12); }
+      .stat:nth-child(2) { border-right: none; }
+      #panel-body { padding: 1.25rem 1.5rem 2rem; }
+      .ra       { margin: 0 0.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ╔══════════════════════════════════════════════════════════╗ -->
+<!-- ║  HERO                                                    ║ -->
+<!-- ╚══════════════════════════════════════════════════════════╝ -->
+<section id="hero">
+  <div id="hero-noise"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow" id="h-eye">The Road Trip &nbsp;·&nbsp; Summer 2025</p>
+    <h1 class="hero-title" id="h-title">THE<br/><span class="accent">BIG</span><br/>ONE</h1>
+    <div class="hero-rule" id="h-rule"></div>
+    <p class="hero-sub" id="h-sub">21 Days &nbsp;·&nbsp; 4 Countries &nbsp;·&nbsp; 1 Car &nbsp;·&nbsp; 3 Friends</p>
+    <p class="hero-date" id="h-date">
+      Aug 1<span class="sep">→</span>Aug 21<span class="sep">·</span>Paris
+    </p>
+  </div>
+  <a href="#stats" class="scroll-cta" id="h-cta">Explore the route</a>
+</section>
+
+<!-- ╔══════════════════════════════════════════════════════════╗ -->
+<!-- ║  STATS                                                   ║ -->
+<!-- ╚══════════════════════════════════════════════════════════╝ -->
+<section id="stats">
+  <div class="stat"><div class="stat-n">21</div><div class="stat-l">Days</div></div>
+  <div class="stat"><div class="stat-n">4</div><div class="stat-l">Countries</div></div>
+  <div class="stat"><div class="stat-n">~5K</div><div class="stat-l">Kilometres</div></div>
+  <div class="stat"><div class="stat-n">1</div><div class="stat-l">Car</div></div>
+</section>
+
+<!-- ╔══════════════════════════════════════════════════════════╗ -->
+<!-- ║  MAP                                                     ║ -->
+<!-- ╚══════════════════════════════════════════════════════════╝ -->
+<section id="map-section">
+  <div class="sec-head">
+    <div class="sec-label">The Route</div>
+    <h2 class="sec-title">Click a stop.</h2>
+    <p class="sec-sub">Six destinations. Infinite detours.</p>
+  </div>
+  <div id="map"></div>
+  <p class="map-hint">Tap any marker to open the stop &nbsp;·&nbsp; Scroll or pinch to zoom</p>
+</section>
+
+<!-- ╔══════════════════════════════════════════════════════════╗ -->
+<!-- ║  ROUTE STRIP                                             ║ -->
+<!-- ╚══════════════════════════════════════════════════════════╝ -->
+<section id="route-strip">
+  <span class="rc hl">Paris</span>
+  <span class="ra">→</span>
+  <span class="rc">Spain</span>
+  <span class="ra">→</span>
+  <span class="rc">Riviera</span>
+  <span class="ra">→</span>
+  <span class="rc">Rome</span>
+  <span class="ra">→</span>
+  <span class="rc">Amalfi</span>
+  <span class="ra ferry">⛴</span>
+  <span class="rc">Greece</span>
+  <span class="ra">→</span>
+  <span class="rc hl">Paris</span>
+</section>
+
+<!-- ╔══════════════════════════════════════════════════════════╗ -->
+<!-- ║  STOP OVERLAY                                            ║ -->
+<!-- ╚══════════════════════════════════════════════════════════╝ -->
+<div id="overlay">
+  <div id="ov-bg"></div>
+  <div id="panel">
+    <div id="panel-img-wrap">
+      <img id="panel-img" src="" alt="" />
+    </div>
+    <button id="panel-close" aria-label="Close">✕</button>
+    <div id="panel-body">
+      <div id="panel-leg"></div>
+      <h2 id="panel-name"></h2>
+      <ul id="panel-list"></ul>
+      <span id="panel-vibe"></span>
+    </div>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════════════════════╗ -->
+<!-- ║  FOOTER                                                  ║ -->
+<!-- ╚══════════════════════════════════════════════════════════╝ -->
+<footer id="footer">
+  <p class="ft-line"><span class="y">Paris · Aug 1st</span> — The engine starts</p>
+  <p class="ft-line"><span class="y">Paris · Aug 21st</span> — The engine rests</p>
+  <p class="ft-quote">stories we'll still be telling at thirty.</p>
+  <div class="ft-big">THE BIG ONE</div>
+</footer>
+
+<!-- ─── SCRIPTS ─────────────────────────────────────────────────── -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script>
+'use strict';
+
+// ─── STOP DATA ─────────────────────────────────────────────────────
+const STOPS = [
+  {
+    id: 'paris',
+    name: 'Paris',
+    leg: 'Departure · Aug 1st',
+    latlng: [48.8566, 2.3522],
+    photo: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1200&q=80&fit=crop',
+    items: [
+      'Baguette in hand. Bags in the boot. Engine on.',
+      'Last coffee in France before the Pyrenees eat us.',
+      'Three drivers. One playlist veto each. Debates begin immediately.',
+      'We leave at dawn. We don\'t look back.',
+    ],
+    vibe: 'Where It All Begins',
+    isDepart: true,
+  },
+  {
+    id: 'spain',
+    name: 'Spain',
+    leg: 'Leg 1 · ~4 Days',
+    latlng: [43.3183, -1.9812],
+    photo: 'https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=1200&q=80&fit=crop',
+    items: [
+      'Cross the Pyrenees. Temperature +10°. Windows down.',
+      'San Sebastián: pintxos crawl until we physically can\'t.',
+      'Barcelona: Barceloneta beach, Gothic Quarter at midnight.',
+      'Zero agenda. Maximum tapas. Late nights mandatory.',
+    ],
+    vibe: 'Tapas & Zero Agenda',
+  },
+  {
+    id: 'riviera',
+    name: 'French Riviera',
+    leg: 'Leg 2 · ~3 Days',
+    latlng: [43.7102, 7.2620],
+    photo: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80&fit=crop',
+    items: [
+      'Marseille → Cassis → Antibes → Nice → Monaco.',
+      'Park the car. Swim off the rocks. Eat seafood. Repeat.',
+      'One sunset in Monaco — because we\'re already here.',
+      'Sleep wherever it\'s cheap. Dream wherever it\'s beautiful.',
+    ],
+    vibe: 'Sun · Salt · Seafood',
+  },
+  {
+    id: 'rome',
+    name: 'Rome',
+    leg: 'Leg 3 · ~2 Days',
+    latlng: [41.9028, 12.4964],
+    photo: 'https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=1200&q=80&fit=crop',
+    items: [
+      'Cross into Italy at Ventimiglia. Immediate espresso.',
+      'Colosseum at dawn — before 10,000 tourists arrive.',
+      'Aperitivo at 6pm. Gelato at 11pm. Both non-negotiable.',
+      'The city is beautiful chaos. We fit right in.',
+    ],
+    vibe: 'Ruins & Espresso',
+  },
+  {
+    id: 'amalfi',
+    name: 'Naples & Amalfi',
+    leg: 'Leg 4 · ~4 Days',
+    latlng: [40.8518, 14.2681],
+    photo: 'https://images.unsplash.com/photo-1533587851505-d119e13c8a66?w=1200&q=80&fit=crop',
+    items: [
+      'Naples: best pizza of our lives. Eaten standing. Argued over.',
+      'Pompeii: walk through 79 AD. Everyone goes quiet for a bit.',
+      'Amalfi coast road: white-knuckle driving, jaw-dropping views.',
+      'Ferry from Brindisi to Greece — deck chairs, starlight, open sea.',
+    ],
+    vibe: 'Chaos (The Good Kind)',
+  },
+  {
+    id: 'greece',
+    name: 'Greece',
+    leg: 'Leg 5 · ~4 Days',
+    latlng: [37.9838, 23.7275],
+    photo: 'https://images.unsplash.com/photo-1555993539-1732b0258235?w=1200&q=80&fit=crop',
+    items: [
+      'Wake up on the ferry in Greek waters. It hits different.',
+      'Athens: Acropolis at sunrise, Monastiraki by noon, rooftop by night.',
+      'Day trip to Hydra — no cars, just boats, cats, and silence.',
+      'Turnaround: Aug 17. Ouzo at sunset. Then we drive home.',
+    ],
+    vibe: 'Ancient Stones & Ouzo',
+  },
+];
+
+// ─── ROUTE COORDINATES ─────────────────────────────────────────────
+const ROUTE = [
+  [48.8566,  2.3522],  // Paris
+  [45.1885,  5.7245],  // Grenoble (via highway)
+  [43.2965,  5.3698],  // Marseille
+  [43.3183, -1.9812],  // San Sebastián
+  [41.3851,  2.1734],  // Barcelona
+  [43.7102,  7.2620],  // Nice
+  [41.9028, 12.4964],  // Rome
+  [40.8518, 14.2681],  // Naples
+  [40.6327, 17.9418],  // Brindisi (ferry)
+  [37.9838, 23.7275],  // Athens
+  [41.9028, 12.4964],  // Rome (return)
+  [46.9480,  7.4474],  // Bern
+  [48.8566,  2.3522],  // Paris
+];
+
+// ─── MAP INIT ──────────────────────────────────────────────────────
+const map = L.map('map', {
+  center: [44, 8],
+  zoom: 5,
+  zoomControl: true,
+  scrollWheelZoom: false,
+  attributionControl: false,
+});
+
+L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+  maxZoom: 19,
+  subdomains: 'abcd',
+}).addTo(map);
+
+// ─── ANIMATED ROUTE LINE ───────────────────────────────────────────
+const poly = L.polyline([], {
+  color: '#FFE600',
+  weight: 2.5,
+  opacity: 0.85,
+}).addTo(map);
+
+let ri = 0;
+function drawRoute() {
+  if (ri < ROUTE.length) {
+    poly.addLatLng(ROUTE[ri++]);
+    setTimeout(drawRoute, 130);
+  }
+}
+setTimeout(drawRoute, 900);
+
+// ─── MARKERS ───────────────────────────────────────────────────────
+function makeIcon(isDepart) {
+  return L.divIcon({
+    html: `<div class="m-wrap ${isDepart ? 'm-depart' : ''}">
+             <div class="m-ring"></div>
+             <div class="m-dot"></div>
+           </div>`,
+    className: '',
+    iconSize:   [36, 36],
+    iconAnchor: [18, 18],
+  });
+}
+
+STOPS.forEach(stop => {
+  const marker = L.marker(stop.latlng, { icon: makeIcon(stop.isDepart) }).addTo(map);
+  marker.on('click', () => openPanel(stop));
+});
+
+// ─── PANEL LOGIC ───────────────────────────────────────────────────
+const overlay   = document.getElementById('overlay');
+const panel     = document.getElementById('panel');
+const bg        = document.getElementById('ov-bg');
+const img       = document.getElementById('panel-img');
+const legEl     = document.getElementById('panel-leg');
+const nameEl    = document.getElementById('panel-name');
+const listEl    = document.getElementById('panel-list');
+const vibeEl    = document.getElementById('panel-vibe');
+const closeBtn  = document.getElementById('panel-close');
+
+function openPanel(stop) {
+  legEl.textContent  = stop.leg;
+  nameEl.textContent = stop.name;
+  vibeEl.textContent = stop.vibe;
+  listEl.innerHTML   = stop.items.map(t => `<li>${t}</li>`).join('');
+
+  img.src = stop.photo;
+  img.onerror = () => { img.style.opacity = '0'; };
+  img.onload  = () => { img.style.opacity = '1'; };
+  img.style.opacity = '0';
+  img.style.transition = 'opacity 0.5s';
+
+  overlay.classList.add('open');
+  panel.classList.add('open');
+  document.body.style.overflow = 'hidden';
+
+  gsap.fromTo(panel, { x: '100%' }, { x: '0%', duration: 0.42, ease: 'power3.out' });
+  gsap.fromTo(bg,    { opacity: 0 }, { opacity: 1, duration: 0.3 });
+}
+
+function closePanel() {
+  gsap.to(panel, {
+    x: '100%', duration: 0.35, ease: 'power3.in',
+    onComplete: () => {
+      overlay.classList.remove('open');
+      panel.classList.remove('open');
+      document.body.style.overflow = '';
+    },
+  });
+  gsap.to(bg, { opacity: 0, duration: 0.3 });
+}
+
+closeBtn.addEventListener('click', closePanel);
+bg.addEventListener('click', closePanel);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });
+
+// ─── HERO ANIMATIONS ───────────────────────────────────────────────
+const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+tl.from('#h-eye',   { opacity: 0, y: 16, duration: 0.7 }, 0.2)
+  .from('#h-title', { opacity: 0, y: 60, duration: 1.1 }, 0.45)
+  .from('#h-rule',  { opacity: 0, scaleY: 0, duration: 0.5, transformOrigin: 'top' }, 1.0)
+  .from('#h-sub',   { opacity: 0, y: 16, duration: 0.7 }, 1.1)
+  .from('#h-date',  { opacity: 0, y: 16, duration: 0.7 }, 1.25)
+  .from('#h-cta',   { opacity: 0, duration: 0.6 }, 1.6);
+</script>
+</body>
+</html>
