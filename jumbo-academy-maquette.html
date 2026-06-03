@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jumbo Academy — Maquette plateforme e-learning</title>
+<meta name="description" content="Maquette de la plateforme e-learning Jumbo Academy pour les franchisés Jumbo Pneus." />
+<style>
+  :root{
+    --rouge:#e2231a;
+    --rouge-fonce:#b71c14;
+    --noir:#1a1c20;
+    --gris-900:#23262d;
+    --gris-700:#3a3f49;
+    --gris-500:#6b7280;
+    --gris-300:#d1d5db;
+    --gris-100:#f3f4f6;
+    --gris-50:#f8fafc;
+    --blanc:#ffffff;
+    --vert:#16a34a;
+    --vert-clair:#dcfce7;
+    --bleu:#2563eb;
+    --orange:#f59e0b;
+    --radius:14px;
+    --shadow:0 1px 3px rgba(0,0,0,.08),0 8px 24px rgba(0,0,0,.06);
+    --shadow-lg:0 10px 40px rgba(0,0,0,.18);
+    --font:'Segoe UI',Roboto,-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font);color:var(--noir);background:var(--gris-100);line-height:1.5;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  button{font-family:inherit;cursor:pointer;border:none;background:none}
+  a{color:inherit;text-decoration:none}
+  .hidden{display:none !important}
+
+  /* ---------- BOUTONS ---------- */
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;font-weight:600;font-size:14px;transition:.15s;white-space:nowrap}
+  .btn-primary{background:var(--rouge);color:#fff}
+  .btn-primary:hover{background:var(--rouge-fonce)}
+  .btn-ghost{background:var(--gris-100);color:var(--noir)}
+  .btn-ghost:hover{background:var(--gris-300)}
+  .btn-outline{background:transparent;border:1.5px solid var(--gris-300);color:var(--noir)}
+  .btn-outline:hover{border-color:var(--rouge);color:var(--rouge)}
+  .btn-block{width:100%;justify-content:center}
+  .btn-sm{padding:7px 14px;font-size:13px}
+
+  .badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600}
+  .badge-vert{background:var(--vert-clair);color:#166534}
+  .badge-rouge{background:#fee2e2;color:#991b1b}
+  .badge-orange{background:#fef3c7;color:#92400e}
+  .badge-bleu{background:#dbeafe;color:#1e40af}
+  .badge-gris{background:var(--gris-100);color:var(--gris-500)}
+
+  /* ============ LOGIN ============ */
+  #login{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+  .login-visuel{background:linear-gradient(150deg,var(--noir),var(--gris-900) 60%,var(--rouge-fonce));color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+  .login-visuel::after{content:"";position:absolute;right:-120px;bottom:-120px;width:420px;height:420px;border:60px solid rgba(226,35,26,.25);border-radius:50%}
+  .login-visuel::before{content:"";position:absolute;right:40px;bottom:40px;width:180px;height:180px;border:24px solid rgba(255,255,255,.06);border-radius:50%}
+  .login-logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px;letter-spacing:.5px}
+  .login-visuel h1{font-size:40px;line-height:1.1;margin:24px 0 16px;font-weight:800}
+  .login-visuel p{color:rgba(255,255,255,.8);font-size:16px;max-width:420px}
+  .login-stats{display:flex;gap:36px;margin-top:32px;position:relative;z-index:2}
+  .login-stats b{display:block;font-size:30px;font-weight:800}
+  .login-stats span{font-size:13px;color:rgba(255,255,255,.7)}
+  .login-form-wrap{display:flex;align-items:center;justify-content:center;padding:40px;background:#fff}
+  .login-card{width:100%;max-width:400px}
+  .login-card h2{font-size:26px;font-weight:800;margin-bottom:6px}
+  .login-card .sub{color:var(--gris-500);margin-bottom:28px}
+  .field{margin-bottom:18px}
+  .field label{display:block;font-size:13px;font-weight:600;margin-bottom:7px}
+  .field input{width:100%;padding:12px 14px;border:1.5px solid var(--gris-300);border-radius:10px;font-size:15px}
+  .field input:focus{outline:none;border-color:var(--rouge)}
+  .login-demo{margin-top:26px;border-top:1px solid var(--gris-100);padding-top:20px}
+  .login-demo>p{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--gris-500);font-weight:700;margin-bottom:12px}
+  .demo-accounts{display:grid;gap:8px}
+  .demo-acc{display:flex;align-items:center;gap:12px;padding:11px 14px;border:1.5px solid var(--gris-100);border-radius:10px;text-align:left;transition:.15s;width:100%}
+  .demo-acc:hover{border-color:var(--rouge);background:var(--gris-50)}
+  .demo-acc .av{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;font-weight:700;color:#fff;font-size:14px;flex-shrink:0}
+  .demo-acc b{font-size:14px;display:block}
+  .demo-acc small{font-size:12px;color:var(--gris-500)}
+
+  /* ============ SHELL APP ============ */
+  #app{display:none;min-height:100vh}
+  .layout{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+  .sidebar{background:var(--noir);color:#cbd0d8;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+  .side-logo{display:flex;align-items:center;gap:11px;padding:22px 22px;font-weight:800;font-size:18px;color:#fff;border-bottom:1px solid rgba(255,255,255,.07)}
+  .side-nav{flex:1;padding:16px 12px;overflow-y:auto}
+  .side-nav .group-label{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:#6b7280;padding:14px 12px 6px}
+  .nav-item{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:10px;font-size:14px;font-weight:500;width:100%;text-align:left;color:#cbd0d8;transition:.13s;margin-bottom:2px}
+  .nav-item:hover{background:rgba(255,255,255,.06);color:#fff}
+  .nav-item.active{background:var(--rouge);color:#fff}
+  .nav-item svg{flex-shrink:0}
+  .side-foot{padding:14px;border-top:1px solid rgba(255,255,255,.07)}
+  .side-user{display:flex;align-items:center;gap:11px;padding:8px}
+  .side-user .av{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;font-weight:700;color:#fff;font-size:14px}
+  .side-user b{color:#fff;font-size:14px;display:block}
+  .side-user small{font-size:12px;color:#6b7280}
+
+  .main{display:flex;flex-direction:column;min-width:0}
+  .topbar{background:#fff;border-bottom:1px solid var(--gris-100);padding:0 28px;height:66px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20}
+  .topbar .burger{display:none}
+  .search{display:flex;align-items:center;gap:10px;background:var(--gris-100);border-radius:10px;padding:9px 14px;width:340px;max-width:40vw;color:var(--gris-500)}
+  .search input{border:none;background:none;outline:none;font-size:14px;width:100%}
+  .top-actions{display:flex;align-items:center;gap:14px}
+  .icon-btn{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:var(--gris-700);position:relative}
+  .icon-btn:hover{background:var(--gris-100)}
+  .icon-btn .dot{position:absolute;top:9px;right:9px;width:8px;height:8px;background:var(--rouge);border-radius:50%;border:2px solid #fff}
+
+  .content{padding:30px 28px 60px;max-width:1240px;width:100%;margin:0 auto}
+  .page{display:none}
+  .page.active{display:block;animation:fade .3s}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .page-head{margin-bottom:26px}
+  .page-head h1{font-size:27px;font-weight:800}
+  .page-head p{color:var(--gris-500);margin-top:4px}
+  .breadcrumb{font-size:13px;color:var(--gris-500);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  .breadcrumb a:hover{color:var(--rouge)}
+
+  /* cards & grids */
+  .card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+  .grid{display:grid;gap:20px}
+  .grid-4{grid-template-columns:repeat(4,1fr)}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+
+  /* stat cards */
+  .stat{display:flex;flex-direction:column;gap:10px}
+  .stat .ic{width:46px;height:46px;border-radius:11px;display:grid;place-items:center}
+  .stat .num{font-size:30px;font-weight:800;line-height:1}
+  .stat .lbl{color:var(--gris-500);font-size:13px;font-weight:500}
+  .stat .trend{font-size:12px;font-weight:600;display:flex;align-items:center;gap:4px}
+
+  .section-title{display:flex;align-items:center;justify-content:space-between;margin:34px 0 16px}
+  .section-title h2{font-size:18px;font-weight:700}
+
+  /* progress */
+  .progress{height:8px;background:var(--gris-100);border-radius:999px;overflow:hidden}
+  .progress>div{height:100%;background:var(--rouge);border-radius:999px;transition:width .6s}
+  .progress.vert>div{background:var(--vert)}
+
+  /* course cards */
+  .course-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;transition:.18s;cursor:pointer}
+  .course-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+  .course-thumb{height:140px;display:flex;align-items:flex-end;padding:14px;position:relative;color:#fff}
+  .course-thumb .mod-ic{position:absolute;top:14px;left:14px;width:44px;height:44px;border-radius:11px;background:rgba(255,255,255,.2);backdrop-filter:blur(4px);display:grid;place-items:center}
+  .course-body{padding:18px;display:flex;flex-direction:column;flex:1}
+  .course-body h3{font-size:16px;font-weight:700;margin-bottom:6px}
+  .course-body .meta{display:flex;gap:14px;color:var(--gris-500);font-size:12.5px;margin-bottom:14px;flex-wrap:wrap}
+  .course-body .meta span{display:flex;align-items:center;gap:5px}
+  .course-foot{margin-top:auto;padding-top:12px}
+  .course-foot .pct{display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin-bottom:6px}
+
+  /* table */
+  table{width:100%;border-collapse:collapse}
+  th,td{text-align:left;padding:13px 14px;font-size:14px}
+  thead th{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--gris-500);border-bottom:2px solid var(--gris-100)}
+  tbody tr{border-bottom:1px solid var(--gris-100)}
+  tbody tr:hover{background:var(--gris-50)}
+  .u-cell{display:flex;align-items:center;gap:11px}
+  .u-cell .av{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;font-weight:700;color:#fff;font-size:13px;flex-shrink:0}
+  .u-cell b{font-size:14px;display:block}
+  .u-cell small{font-size:12px;color:var(--gris-500)}
+
+  /* chart bars */
+  .bars{display:flex;align-items:flex-end;gap:14px;height:180px;padding-top:10px}
+  .bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+  .bar{width:100%;max-width:46px;background:linear-gradient(var(--rouge),var(--rouge-fonce));border-radius:8px 8px 0 0;transition:height .6s;position:relative}
+  .bar span{position:absolute;top:-22px;left:0;right:0;text-align:center;font-size:12px;font-weight:700}
+  .bar-col small{font-size:12px;color:var(--gris-500);text-align:center}
+
+  /* course detail */
+  .player{background:var(--noir);border-radius:var(--radius);aspect-ratio:16/9;display:grid;place-items:center;color:#fff;position:relative;overflow:hidden}
+  .player .play{width:78px;height:78px;border-radius:50%;background:rgba(226,35,26,.92);display:grid;place-items:center;cursor:pointer;transition:.2s;box-shadow:0 8px 30px rgba(226,35,26,.5)}
+  .player .play:hover{transform:scale(1.08)}
+  .player .ptime{position:absolute;bottom:14px;left:0;right:0;padding:0 18px;display:flex;align-items:center;gap:12px}
+  .player .pbar{flex:1;height:5px;background:rgba(255,255,255,.25);border-radius:999px;overflow:hidden}
+  .player .pbar>div{width:35%;height:100%;background:var(--rouge)}
+  .chapter{display:flex;align-items:center;gap:13px;padding:13px;border-radius:11px;transition:.13s;cursor:pointer}
+  .chapter:hover{background:var(--gris-50)}
+  .chapter.done .ck{background:var(--vert);color:#fff;border-color:var(--vert)}
+  .chapter.current{background:#fff5f5}
+  .chapter .ck{width:26px;height:26px;border-radius:50%;border:2px solid var(--gris-300);display:grid;place-items:center;flex-shrink:0;font-size:13px;color:var(--gris-500)}
+  .chapter b{font-size:14px;display:block}
+  .chapter small{font-size:12px;color:var(--gris-500)}
+  .resource{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid var(--gris-100);border-radius:11px;margin-bottom:10px;transition:.13s}
+  .resource:hover{border-color:var(--rouge)}
+  .resource .fic{width:40px;height:40px;border-radius:9px;display:grid;place-items:center;background:#fee2e2;color:var(--rouge);flex-shrink:0}
+
+  /* quiz */
+  .quiz-q{margin-bottom:8px}
+  .quiz-q .qnum{font-size:13px;color:var(--rouge);font-weight:700;margin-bottom:6px}
+  .quiz-q h3{font-size:19px;font-weight:700;margin-bottom:20px}
+  .quiz-opt{display:flex;align-items:center;gap:14px;padding:15px 18px;border:2px solid var(--gris-100);border-radius:12px;margin-bottom:12px;cursor:pointer;transition:.13s;font-size:15px}
+  .quiz-opt:hover{border-color:var(--gris-300)}
+  .quiz-opt.selected{border-color:var(--rouge);background:#fff5f5}
+  .quiz-opt.correct{border-color:var(--vert);background:var(--vert-clair)}
+  .quiz-opt.wrong{border-color:var(--rouge);background:#fee2e2}
+  .quiz-opt .key{width:30px;height:30px;border-radius:8px;border:2px solid var(--gris-300);display:grid;place-items:center;font-weight:700;font-size:14px;flex-shrink:0;color:var(--gris-500)}
+  .quiz-opt.selected .key{border-color:var(--rouge);background:var(--rouge);color:#fff}
+  .quiz-bar{height:6px;background:var(--gris-100);border-radius:999px;overflow:hidden;margin-bottom:26px}
+  .quiz-bar>div{height:100%;background:var(--rouge);transition:width .4s}
+
+  .result-circle{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;margin:0 auto 20px;background:conic-gradient(var(--vert) var(--deg,0deg),var(--gris-100) 0)}
+  .result-circle .inner{width:118px;height:118px;background:#fff;border-radius:50%;display:grid;place-items:center;flex-direction:column;text-align:center}
+  .result-circle .inner b{font-size:34px;font-weight:800;line-height:1}
+  .result-circle .inner small{font-size:12px;color:var(--gris-500)}
+
+  /* certificat */
+  .certif{background:#fff;border:3px double var(--rouge);border-radius:8px;padding:48px;text-align:center;position:relative;max-width:720px;margin:0 auto;box-shadow:var(--shadow-lg)}
+  .certif::before{content:"";position:absolute;inset:12px;border:1px solid var(--gris-300);border-radius:4px;pointer-events:none}
+  .certif .seal{position:absolute;bottom:30px;right:40px;width:88px;height:88px;border-radius:50%;background:var(--rouge);color:#fff;display:grid;place-items:center;text-align:center;font-size:11px;font-weight:700;transform:rotate(-12deg);line-height:1.2}
+  .certif h2{font-size:14px;letter-spacing:3px;text-transform:uppercase;color:var(--gris-500);margin-bottom:4px}
+  .certif .big{font-size:30px;font-weight:800;color:var(--rouge);margin:6px 0 22px;font-family:Georgia,serif}
+  .certif .name{font-size:30px;font-weight:800;font-family:Georgia,serif;border-bottom:2px solid var(--gris-300);display:inline-block;padding:0 30px 6px;margin:8px 0 20px}
+  .certif .mod{font-size:19px;font-weight:700}
+
+  /* modal */
+  .modal{position:fixed;inset:0;background:rgba(10,12,16,.6);backdrop-filter:blur(3px);z-index:100;display:none;align-items:center;justify-content:center;padding:24px}
+  .modal.open{display:flex;animation:fade .2s}
+  .modal-inner{max-height:92vh;overflow:auto;width:100%;max-width:780px}
+  .modal-close{position:fixed;top:24px;right:28px;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;z-index:101}
+
+  /* toast */
+  .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--noir);color:#fff;padding:14px 22px;border-radius:12px;font-size:14px;font-weight:500;box-shadow:var(--shadow-lg);z-index:200;display:flex;align-items:center;gap:10px;transition:.3s}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+
+  .role-only{display:none}
+
+  /* responsive */
+  @media(max-width:980px){
+    #login{grid-template-columns:1fr}
+    .login-visuel{display:none}
+    .grid-4{grid-template-columns:repeat(2,1fr)}
+    .grid-3{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:760px){
+    .layout{grid-template-columns:1fr}
+    .sidebar{position:fixed;left:0;top:0;z-index:60;width:248px;transform:translateX(-100%);transition:.25s;box-shadow:var(--shadow-lg)}
+    .sidebar.open{transform:none}
+    .topbar .burger{display:grid}
+    .search{display:none}
+    .content{padding:20px 16px 50px}
+    .grid-4,.grid-3,.grid-2{grid-template-columns:1fr}
+    .certif{padding:28px}
+    .certif .big{font-size:22px}
+    .certif .name{font-size:22px}
+    .backdrop.open{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:55}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== LOGIN ===================== -->
+<section id="login">
+  <div class="login-visuel">
+    <div class="login-logo">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="2.2"/><circle cx="12" cy="12" r="3.2" fill="#e2231a"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
+      JUMBO ACADEMY
+    </div>
+    <div>
+      <h1>La formation qui fait tourner vos franchises.</h1>
+      <p>Formez vos collaborateurs sur la mécanique, le pneumatique, le pare-brise, la gestion et la comptabilité — partout, sur tous vos écrans.</p>
+      <div class="login-stats">
+        <div><b>5</b><span>Modules métier</span></div>
+        <div><b>42</b><span>Franchises</span></div>
+        <div><b>318</b><span>Apprenants</span></div>
+      </div>
+    </div>
+    <small style="color:rgba(255,255,255,.5)">© 2026 Jumbo Pneus — Projet AN Conseils</small>
+  </div>
+
+  <div class="login-form-wrap">
+    <div class="login-card">
+      <h2>Connexion</h2>
+      <p class="sub">Accédez à votre espace de formation.</p>
+      <form onsubmit="event.preventDefault();login('collab')">
+        <div class="field">
+          <label>Adresse e-mail</label>
+          <input type="email" placeholder="prenom.nom@jumbopneus.fr" value="karim.benali@jumbopneus.fr" />
+        </div>
+        <div class="field">
+          <label>Mot de passe</label>
+          <input type="password" placeholder="••••••••" value="demo1234" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Se connecter</button>
+      </form>
+
+      <div class="login-demo">
+        <p>Démo — choisir un profil</p>
+        <div class="demo-accounts">
+          <button class="demo-acc" onclick="login('admin')">
+            <span class="av" style="background:#1a1c20">AN</span>
+            <span><b>Administrateur</b><small>AN Conseils — accès total + back-office</small></span>
+          </button>
+          <button class="demo-acc" onclick="login('resp')">
+            <span class="av" style="background:#2563eb">SF</span>
+            <span><b>Responsable Franchise</b><small>Sofia Fassi — Jumbo Pneus Casablanca</small></span>
+          </button>
+          <button class="demo-acc" onclick="login('collab')">
+            <span class="av" style="background:#e2231a">KB</span>
+            <span><b>Collaborateur</b><small>Karim Benali — Technicien</small></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== APP ===================== -->
+<div id="app">
+  <div class="backdrop" onclick="toggleSidebar(false)"></div>
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="side-logo">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="2.2"/><circle cx="12" cy="12" r="3.2" fill="#e2231a"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
+        JUMBO ACADEMY
+      </div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-page="dashboard" onclick="go('dashboard',this)">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          Tableau de bord
+        </button>
+        <button class="nav-item" data-page="catalogue" onclick="go('catalogue',this)">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 12h16M4 19h10" stroke-linecap="round"/></svg>
+          Catalogue de formations
+        </button>
+        <button class="nav-item" data-page="course" onclick="go('course',this)">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M9 9l4 2.5L9 14V9z" fill="currentColor"/></svg>
+          Mes cours
+        </button>
+        <button class="nav-item" data-page="certificats" onclick="go('certificats',this)">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="5"/><path d="M9 13l-2 7 5-3 5 3-2-7" stroke-linejoin="round"/></svg>
+          Mes certificats
+        </button>
+
+        <div class="role-only" data-roles="resp admin">
+          <div class="group-label">Pilotage</div>
+          <button class="nav-item" data-page="reporting" onclick="go('reporting',this)">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke-linecap="round"/></svg>
+            Reporting & statistiques
+          </button>
+          <button class="nav-item" data-page="equipe" onclick="go('equipe',this)">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><circle cx="17.5" cy="8.5" r="2.5"/><path d="M17 14c2.7 0 4 1.7 4 4"/></svg>
+            <span data-roles="resp">Mon équipe</span><span data-roles="admin" class="hidden">Apprenants</span>
+          </button>
+        </div>
+
+        <div class="role-only" data-roles="admin">
+          <div class="group-label">Administration</div>
+          <button class="nav-item" data-page="franchises" onclick="go('franchises',this)">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg>
+            Franchises
+          </button>
+          <button class="nav-item" data-page="contenus" onclick="go('contenus',this)">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5" stroke-linecap="round"/></svg>
+            Gestion des contenus
+          </button>
+        </div>
+      </nav>
+      <div class="side-foot">
+        <div class="side-user">
+          <span class="av" id="su-av"></span>
+          <span><b id="su-name"></b><small id="su-role"></small></span>
+        </div>
+        <button class="nav-item" onclick="logout()" style="margin-top:6px;color:#9ca3af">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3M10 17l5-5-5-5M15 12H3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Déconnexion
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:14px">
+          <button class="icon-btn burger" onclick="toggleSidebar(true)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/></svg>
+          </button>
+          <div class="search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4" stroke-linecap="round"/></svg>
+            <input placeholder="Rechercher une formation, un module..." />
+          </div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" onclick="toast('🔔 3 nouvelles notifications')">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="dot"></span>
+          </button>
+          <button class="icon-btn" onclick="toast('Aide & support')">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 113.5 2.3c-.9.4-1 .9-1 1.7M12 17h.01" stroke-linecap="round"/></svg>
+          </button>
+          <span class="av" id="top-av" style="width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-weight:700;color:#fff;font-size:14px"></span>
+        </div>
+      </header>
+
+      <main class="content" id="content"><!-- pages injected --></main>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <button class="modal-close" onclick="closeModal()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+  </button>
+  <div class="modal-inner" id="modal-inner"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   DONNÉES (mock) — Jumbo Academy
+============================================================ */
+const MODULES = [
+  {id:'admin', titre:'Administration / Compta / TVA', desc:"Facturation, déclarations TVA, gestion administrative du point de vente.", couleur:'#2563eb', grad:'linear-gradient(135deg,#2563eb,#1e3a8a)', icon:'📊', duree:'4h30', lecons:12, niveau:'Intermédiaire', progress:100},
+  {id:'gestion', titre:'Gestion & Management', desc:"Pilotage d'équipe, indicateurs de performance, relation client.", couleur:'#7c3aed', grad:'linear-gradient(135deg,#7c3aed,#4c1d95)', icon:'👥', duree:'3h45', lecons:10, niveau:'Avancé', progress:60},
+  {id:'meca', titre:'Petite Mécanique', desc:"Entretien courant, freinage, vidange, diagnostic de premier niveau.", couleur:'#f59e0b', grad:'linear-gradient(135deg,#f59e0b,#b45309)', icon:'🔧', duree:'5h00', lecons:14, niveau:'Débutant', progress:35},
+  {id:'pneu', titre:'Pneumatique', desc:"Montage, équilibrage, géométrie, conseil et sécurité pneumatique.", couleur:'#e2231a', grad:'linear-gradient(135deg,#e2231a,#7f1d1d)', icon:'🛞', duree:'4h15', lecons:13, niveau:'Intermédiaire', progress:80},
+  {id:'parebrise', titre:'Pare-Brise', desc:"Réparation d'impact, remplacement, calibrage ADAS, vitrage.", couleur:'#0891b2', grad:'linear-gradient(135deg,#0891b2,#155e75)', icon:'🚗', duree:'3h30', lecons:9, niveau:'Intermédiaire', progress:0},
+];
+
+const QUIZ = [
+  {q:"À quelle pression de gonflage faut-il généralement se référer pour un véhicule de tourisme ?", o:["À la pression maximale inscrite sur le flanc du pneu","Aux préconisations du constructeur du véhicule","Toujours 2,2 bars quel que soit le véhicule","À l'estimation visuelle du technicien"], c:1},
+  {q:"Que signifie l'indice de charge inscrit sur le flanc d'un pneu ?", o:["La vitesse maximale autorisée","La charge maximale supportée par le pneu","L'année de fabrication","Le diamètre de la jante"], c:1},
+  {q:"Quand un pneu doit-il impérativement être remplacé ?", o:["Quand il a plus de 2 ans","Quand la profondeur des sculptures atteint 1,6 mm","Tous les 10 000 km","Uniquement en cas de crevaison"], c:1},
+  {q:"Pourquoi réalise-t-on l'équilibrage d'une roue ?", o:["Pour augmenter la durée de vie du moteur","Pour éviter les vibrations et l'usure irrégulière","Pour réduire la consommation de carburant uniquement","Ce n'est pas nécessaire sur un véhicule récent"], c:1},
+  {q:"Le marquage DOT sur un pneu indique notamment :", o:["La marque du véhicule compatible","La semaine et l'année de fabrication","Le prix conseillé","Le type de jante requis"], c:1},
+];
+
+const TEAM = [
+  {n:'Karim Benali', r:'Technicien', av:'KB', col:'#e2231a', prog:72, modules:4, certifs:3, last:"Aujourd'hui"},
+  {n:'Yasmine Alaoui', r:'Conseillère', av:'YA', col:'#7c3aed', prog:91, modules:5, certifs:5, last:'Hier'},
+  {n:'Omar Tazi', r:'Technicien', av:'OT', col:'#0891b2', prog:45, modules:3, certifs:1, last:'Il y a 3 j'},
+  {n:'Salma Idrissi', r:'Apprentie', av:'SI', col:'#f59e0b', prog:30, modules:2, certifs:0, last:'Il y a 5 j'},
+  {n:'Mehdi Chraibi', r:'Technicien sénior', av:'MC', col:'#16a34a', prog:100, modules:5, certifs:5, last:"Aujourd'hui"},
+];
+
+const FRANCHISES = [
+  {n:'Jumbo Pneus Casablanca', ville:'Casablanca', resp:'Sofia Fassi', collabs:9, taux:82, statut:'Actif'},
+  {n:'Jumbo Pneus Rabat', ville:'Rabat', resp:'Hicham Berrada', collabs:7, taux:74, statut:'Actif'},
+  {n:'Jumbo Pneus Marrakech', ville:'Marrakech', resp:'Nadia Squalli', collabs:6, taux:68, statut:'Actif'},
+  {n:'Jumbo Pneus Tanger', ville:'Tanger', resp:'Reda Bennani', collabs:5, taux:91, statut:'Actif'},
+  {n:'Jumbo Pneus Agadir', ville:'Agadir', resp:'Leila Amrani', collabs:4, taux:55, statut:'À relancer'},
+  {n:'Jumbo Pneus Fès', ville:'Fès', resp:'Younes El Khattabi', collabs:6, taux:40, statut:'Nouveau'},
+];
+
+const USERS = {
+  collab:{name:'Karim Benali', role:'Collaborateur', av:'KB', col:'#e2231a', sub:'Technicien — Casablanca'},
+  resp:{name:'Sofia Fassi', role:'Responsable Franchise', av:'SF', col:'#2563eb', sub:'Jumbo Pneus Casablanca'},
+  admin:{name:'AN Conseils', role:'Administrateur', av:'AN', col:'#1a1c20', sub:'Administration plateforme'},
+};
+
+let currentRole='collab';
+
+/* ============================================================
+   AUTH / NAV
+============================================================ */
+function login(role){
+  currentRole=role;
+  const u=USERS[role];
+  document.getElementById('login').style.display='none';
+  document.getElementById('app').style.display='block';
+  // sidebar user
+  setAv('su-av',u); document.getElementById('su-name').textContent=u.name; document.getElementById('su-role').textContent=u.role;
+  setAv('top-av',u);
+  // role visibility
+  document.querySelectorAll('.role-only').forEach(el=>{
+    el.style.display = el.dataset.roles.includes(role)?'block':'none';
+  });
+  document.querySelectorAll('[data-roles]').forEach(el=>{
+    if(el.classList.contains('role-only'))return;
+    el.classList.toggle('hidden', !el.dataset.roles.split(' ').includes(role));
+  });
+  go('dashboard', document.querySelector('.nav-item[data-page="dashboard"]'));
+  window.scrollTo(0,0);
+}
+function logout(){
+  document.getElementById('app').style.display='none';
+  document.getElementById('login').style.display='grid';
+  toggleSidebar(false);
+}
+function setAv(id,u){const e=document.getElementById(id);e.textContent=u.av;e.style.background=u.col;}
+
+function go(page, btn){
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  else{const b=document.querySelector('.nav-item[data-page="'+page+'"]');if(b)b.classList.add('active');}
+  render(page);
+  toggleSidebar(false);
+  document.querySelector('.content').scrollTo(0,0);
+  window.scrollTo(0,0);
+}
+function toggleSidebar(open){
+  const sb=document.getElementById('sidebar'), bd=document.querySelector('.backdrop');
+  if(open===undefined)open=!sb.classList.contains('open');
+  sb.classList.toggle('open',open); bd.classList.toggle('open',open);
+}
+
+/* ============================================================
+   RENDU DES PAGES
+============================================================ */
+function render(page){
+  const c=document.getElementById('content');
+  const fn={dashboard:pageDashboard,catalogue:pageCatalogue,course:pageCourse,
+    certificats:pageCertificats,reporting:pageReporting,equipe:pageEquipe,
+    franchises:pageFranchises,contenus:pageContenus}[page];
+  c.innerHTML = fn?fn():'<p>Page en construction</p>';
+  // animate progress/bars
+  setTimeout(()=>{document.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w);
+    document.querySelectorAll('[data-h]').forEach(e=>e.style.height=e.dataset.h);},60);
+}
+
+/* ---------- DASHBOARD ---------- */
+function pageDashboard(){
+  const u=USERS[currentRole];
+  if(currentRole==='collab') return dashCollab(u);
+  if(currentRole==='resp') return dashResp(u);
+  return dashAdmin(u);
+}
+
+function statCard(ic,bg,col,num,lbl,trend){
+  return `<div class="card stat">
+    <div class="ic" style="background:${bg};color:${col}">${ic}</div>
+    <div class="num">${num}</div>
+    <div class="lbl">${lbl}</div>
+    ${trend?`<div class="trend" style="color:var(--vert)">▲ ${trend}</div>`:''}
+  </div>`;
+}
+
+function dashCollab(u){
+  const enCours=MODULES.filter(m=>m.progress>0&&m.progress<100);
+  return `
+  <div class="page-head">
+    <h1>Bonjour Karim 👋</h1>
+    <p>Continuez votre progression. Vous êtes à 72 % de votre parcours global.</p>
+  </div>
+  <div class="grid grid-4">
+    ${statCard('📚','#dbeafe','#2563eb','4 / 5','Modules suivis')}
+    ${statCard('✅','#dcfce7','#16a34a','3','Certificats obtenus')}
+    ${statCard('⏱️','#fef3c7','#b45309','12h','Temps de formation')}
+    ${statCard('🎯','#fee2e2','#e2231a','72 %','Progression globale','+8% ce mois')}
+  </div>
+
+  <div class="section-title"><h2>Reprendre ma formation</h2><a class="btn btn-sm btn-outline" onclick="go('catalogue')">Voir le catalogue</a></div>
+  <div class="grid grid-3">
+    ${enCours.map(m=>courseCard(m)).join('')}
+  </div>
+
+  <div class="grid grid-2" style="margin-top:30px">
+    <div class="card">
+      <h2 style="font-size:17px;margin-bottom:16px">Mon activité récente</h2>
+      ${activityRow('🛞','Pneumatique','Leçon « Équilibrage des roues » terminée',"Aujourd'hui")}
+      ${activityRow('🏆','Certificat','Attestation « Administration / TVA » obtenue','Hier')}
+      ${activityRow('🔧','Petite Mécanique','Quiz chapitre 2 réussi — 85%','Il y a 2 j')}
+      ${activityRow('📊','Administration','Module complété à 100%','Il y a 4 j')}
+    </div>
+    <div class="card" style="background:linear-gradient(135deg,#1a1c20,#3a3f49);color:#fff">
+      <span class="badge badge-rouge" style="background:rgba(226,35,26,.25);color:#fca5a5">À ne pas manquer</span>
+      <h2 style="font-size:20px;margin:14px 0 8px">Prochain objectif : certification Pneumatique</h2>
+      <p style="color:rgba(255,255,255,.75);font-size:14px;margin-bottom:18px">Il vous reste 3 leçons et l'examen final (20 questions) pour décrocher votre attestation.</p>
+      <div class="progress" style="background:rgba(255,255,255,.15)"><div data-w="80%" style="width:0"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin:8px 0 18px;color:rgba(255,255,255,.7)"><span>80% complété</span><span>10 / 13 leçons</span></div>
+      <button class="btn btn-primary" onclick="go('course')">Continuer le module ➜</button>
+    </div>
+  </div>`;
+}
+function activityRow(ic,tag,txt,when){
+  return `<div style="display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--gris-100)">
+    <span style="width:40px;height:40px;border-radius:10px;background:var(--gris-100);display:grid;place-items:center;font-size:18px">${ic}</span>
+    <div style="flex:1"><b style="font-size:14px;display:block">${txt}</b><small style="color:var(--gris-500)">${tag}</small></div>
+    <small style="color:var(--gris-500);white-space:nowrap">${when}</small>
+  </div>`;
+}
+
+function dashResp(u){
+  return `
+  <div class="page-head">
+    <h1>Tableau de bord — Jumbo Pneus Casablanca</h1>
+    <p>Suivi de la formation de votre équipe de 9 collaborateurs.</p>
+  </div>
+  <div class="grid grid-4">
+    ${statCard('👥','#dbeafe','#2563eb','9','Collaborateurs')}
+    ${statCard('📈','#dcfce7','#16a34a','82 %','Taux de complétion','+12%')}
+    ${statCard('🏆','#fef3c7','#b45309','14','Certificats délivrés')}
+    ${statCard('⚠️','#fee2e2','#e2231a','2','Apprenants en retard')}
+  </div>
+
+  <div class="grid grid-2" style="margin-top:24px">
+    <div class="card">
+      <h2 style="font-size:17px;margin-bottom:18px">Progression par module</h2>
+      ${MODULES.map(m=>moduleBarRow(m)).join('')}
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+        <h2 style="font-size:17px">Mon équipe</h2>
+        <a class="btn btn-sm btn-outline" onclick="go('equipe')">Tout voir</a>
+      </div>
+      ${TEAM.slice(0,4).map(t=>`
+        <div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--gris-100)">
+          <span class="av" style="width:36px;height:36px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px;background:${t.col}">${t.av}</span>
+          <div style="flex:1"><b style="font-size:14px;display:block">${t.n}</b><small style="color:var(--gris-500)">${t.r}</small></div>
+          <div style="width:90px"><div class="progress"><div data-w="${t.prog}%" style="width:0"></div></div><small style="color:var(--gris-500);font-size:11px">${t.prog}%</small></div>
+        </div>`).join('')}
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px">
+    <div><h2 style="font-size:16px">Besoin d'un rapport pour votre direction ?</h2><p style="color:var(--gris-500);font-size:14px">Exportez le suivi complet de votre équipe.</p></div>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-outline" onclick="toast('📊 Export Excel généré')">⬇ Export Excel</button>
+      <button class="btn btn-primary" onclick="toast('📄 Rapport PDF généré')">⬇ Rapport PDF</button>
+    </div>
+  </div>`;
+}
+function moduleBarRow(m){
+  return `<div style="margin-bottom:15px">
+    <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span style="font-weight:600">${m.icon} ${m.titre}</span><b>${m.progress}%</b></div>
+    <div class="progress ${m.progress>=80?'vert':''}"><div data-w="${m.progress}%" style="width:0;background:${m.progress>=80?'var(--vert)':m.couleur}"></div></div>
+  </div>`;
+}
+
+function dashAdmin(u){
+  return `
+  <div class="page-head">
+    <h1>Tableau de bord administrateur</h1>
+    <p>Vue d'ensemble du réseau Jumbo Pneus — 42 franchises, 318 apprenants.</p>
+  </div>
+  <div class="grid grid-4">
+    ${statCard('🏢','#dbeafe','#2563eb','42','Franchises actives','+3')}
+    ${statCard('👤','#ede9fe','#7c3aed','318','Apprenants','+24')}
+    ${statCard('🏆','#dcfce7','#16a34a','187','Certificats délivrés','+41')}
+    ${statCard('📈','#fee2e2','#e2231a','68 %','Complétion réseau','+6%')}
+  </div>
+
+  <div class="grid grid-2" style="margin-top:24px">
+    <div class="card">
+      <h2 style="font-size:17px;margin-bottom:6px">Certificats délivrés / mois</h2>
+      <p style="color:var(--gris-500);font-size:13px;margin-bottom:10px">6 derniers mois</p>
+      <div class="bars">
+        ${[['Jan',22],['Fév',31],['Mar',28],['Avr',44],['Mai',39],['Juin',51]].map(([l,v])=>`
+          <div class="bar-col"><div class="bar" data-h="${v*2.6}px" style="height:0"><span>${v}</span></div><small>${l}</small></div>`).join('')}
+      </div>
+    </div>
+    <div class="card">
+      <h2 style="font-size:17px;margin-bottom:18px">Popularité des modules</h2>
+      ${MODULES.map(m=>{const v=[78,64,55,82,33][MODULES.indexOf(m)];return `
+        <div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span style="font-weight:600">${m.icon} ${m.titre}</span><b>${v}%</b></div>
+        <div class="progress"><div data-w="${v}%" style="width:0;background:${m.couleur}"></div></div></div>`;}).join('')}
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:24px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <h2 style="font-size:17px">Franchises — aperçu</h2>
+      <a class="btn btn-sm btn-outline" onclick="go('franchises')">Gérer les franchises</a>
+    </div>
+    ${franchiseTable(FRANCHISES.slice(0,4))}
+  </div>`;
+}
+
+/* ---------- CATALOGUE ---------- */
+function courseCard(m){
+  return `<div class="course-card" onclick="go('course')">
+    <div class="course-thumb" style="background:${m.grad}">
+      <div class="mod-ic" style="font-size:22px">${m.icon}</div>
+      <span class="badge" style="background:rgba(255,255,255,.25);color:#fff">${m.niveau}</span>
+    </div>
+    <div class="course-body">
+      <h3>${m.titre}</h3>
+      <div class="meta">
+        <span>⏱️ ${m.duree}</span><span>📖 ${m.lecons} leçons</span><span>❓ Quiz 20 q.</span>
+      </div>
+      <div class="course-foot">
+        <div class="pct"><span>${m.progress===0?'Non commencé':m.progress===100?'Terminé ✓':'En cours'}</span><span>${m.progress}%</span></div>
+        <div class="progress ${m.progress===100?'vert':''}"><div data-w="${m.progress}%" style="width:0"></div></div>
+      </div>
+    </div>
+  </div>`;
+}
+function pageCatalogue(){
+  return `
+  <div class="page-head">
+    <h1>Catalogue de formations</h1>
+    <p>5 parcours métier conçus pour les franchisés Jumbo Pneus.</p>
+  </div>
+  <div style="display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap">
+    <button class="btn btn-sm btn-primary">Tous les modules</button>
+    <button class="btn btn-sm btn-ghost">En cours</button>
+    <button class="btn btn-sm btn-ghost">Terminés</button>
+    <button class="btn btn-sm btn-ghost">Non commencés</button>
+  </div>
+  <div class="grid grid-3">
+    ${MODULES.map(m=>courseCard(m)).join('')}
+  </div>`;
+}
+
+/* ---------- COURSE DETAIL ---------- */
+function pageCourse(){
+  const m=MODULES.find(x=>x.id==='pneu');
+  return `
+  <div class="breadcrumb"><a onclick="go('catalogue')">Catalogue</a> › <span>${m.titre}</span></div>
+  <div class="grid" style="grid-template-columns:1.7fr 1fr;gap:24px;align-items:start">
+    <div>
+      <div class="player">
+        <div class="play" onclick="toast('▶ Lecture de la vidéo (démo)')">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <div class="ptime"><small>04:12</small><div class="pbar"><div></div></div><small>11:48</small></div>
+      </div>
+      <div style="margin-top:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+        <div>
+          <span class="badge badge-rouge">${m.niveau}</span>
+          <h1 style="font-size:24px;font-weight:800;margin-top:8px">${m.titre}</h1>
+          <p style="color:var(--gris-500);font-size:14px;margin-top:4px">Leçon 10 / ${m.lecons} — Équilibrage et géométrie</p>
+        </div>
+        <button class="btn btn-primary" onclick="startQuiz()">Passer l'examen final</button>
+      </div>
+
+      <div class="card" style="margin-top:22px">
+        <h2 style="font-size:16px;margin-bottom:10px">À propos de ce module</h2>
+        <p style="color:var(--gris-700);font-size:14.5px">${m.desc} Ce module combine vidéos pédagogiques, supports PDF téléchargeables et un quiz de 20 questions. Une attestation de réussite est délivrée automatiquement à partir de 70% de bonnes réponses.</p>
+      </div>
+
+      <div class="card" style="margin-top:20px">
+        <h2 style="font-size:16px;margin-bottom:14px">Ressources téléchargeables</h2>
+        ${resource('Support de cours — Pneumatique.pdf','PDF · 2,4 Mo')}
+        ${resource('Fiche technique — Indices de charge.pdf','PDF · 680 Ko')}
+        ${resource('Check-list montage & équilibrage.pdf','PDF · 410 Ko')}
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <h2 style="font-size:16px">Contenu du module</h2><span class="badge badge-orange">80%</span>
+        </div>
+        <div class="progress" style="margin-bottom:16px"><div data-w="80%" style="width:0"></div></div>
+        ${chapter('done','1','Introduction au pneumatique','06:20')}
+        ${chapter('done','2','Anatomie et marquages','09:15')}
+        ${chapter('done','3','Indices de charge et vitesse','07:40')}
+        ${chapter('done','4','Montage & démontage','12:30')}
+        ${chapter('current','5','Équilibrage des roues','11:48')}
+        ${chapter('','6','Géométrie et parallélisme','10:05')}
+        ${chapter('','7','Conseil client & sécurité','08:50')}
+        <div style="border-top:1px solid var(--gris-100);margin-top:10px;padding-top:14px">
+          ${chapter('quiz','★','Examen final — 20 questions','~15 min')}
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+function resource(name,meta){
+  return `<div class="resource">
+    <div class="fic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg></div>
+    <div style="flex:1"><b style="font-size:14px;display:block">${name}</b><small style="color:var(--gris-500)">${meta}</small></div>
+    <button class="btn btn-sm btn-ghost" onclick="toast('⬇ Téléchargement (démo)')">Télécharger</button>
+  </div>`;
+}
+function chapter(state,num,title,dur){
+  const isQuiz=state==='quiz';
+  const ck=state==='done'?'✓':isQuiz?'★':num;
+  return `<div class="chapter ${state}" onclick="${isQuiz?'startQuiz()':"toast('Lecture leçon "+num+"')"}">
+    <span class="ck">${ck}</span>
+    <div style="flex:1"><b>${title}</b><small>${isQuiz?'Quiz noté · certificat à la clé':'Vidéo'}</small></div>
+    <small style="color:var(--gris-500)">${dur}</small>
+  </div>`;
+}
+
+/* ---------- QUIZ ---------- */
+let qIndex=0, qAnswers=[];
+function startQuiz(){
+  qIndex=0; qAnswers=[];
+  openModal(renderQuiz());
+}
+function renderQuiz(){
+  const q=QUIZ[qIndex];
+  const pct=Math.round((qIndex)/QUIZ.length*100);
+  return `<div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+      <span class="badge badge-rouge">🛞 Examen Pneumatique</span>
+      <small style="color:var(--gris-500)">Question ${qIndex+1} / ${QUIZ.length}</small>
+    </div>
+    <div class="quiz-bar"><div style="width:${pct}%"></div></div>
+    <div class="quiz-q">
+      <div class="qnum">Question ${qIndex+1}</div>
+      <h3>${q.q}</h3>
+      ${q.o.map((o,i)=>`<div class="quiz-opt" onclick="selectOpt(${i},this)"><span class="key">${'ABCD'[i]}</span><span>${o}</span></div>`).join('')}
+    </div>
+    <div style="display:flex;justify-content:space-between;margin-top:8px">
+      <button class="btn btn-ghost" onclick="closeModal()">Quitter</button>
+      <button class="btn btn-primary" id="q-next" onclick="nextQuiz()" style="opacity:.5;pointer-events:none">${qIndex===QUIZ.length-1?'Terminer ✓':'Suivant ➜'}</button>
+    </div>
+  </div>`;
+}
+let picked=null;
+function selectOpt(i,el){
+  picked=i;
+  document.querySelectorAll('.quiz-opt').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+  const nx=document.getElementById('q-next'); nx.style.opacity=1; nx.style.pointerEvents='auto';
+}
+function nextQuiz(){
+  qAnswers[qIndex]=picked; picked=null;
+  if(qIndex<QUIZ.length-1){qIndex++; document.getElementById('modal-inner').innerHTML=renderQuiz();}
+  else{showResult();}
+}
+function showResult(){
+  let score=0; QUIZ.forEach((q,i)=>{if(qAnswers[i]===q.c)score++;});
+  const pct=Math.round(score/QUIZ.length*100);
+  const ok=pct>=70;
+  const deg=pct*3.6;
+  document.getElementById('modal-inner').innerHTML=`
+  <div class="card" style="text-align:center">
+    <div class="result-circle" style="--deg:${deg}deg;background:conic-gradient(${ok?'var(--vert)':'var(--orange)'} ${deg}deg,var(--gris-100) 0)">
+      <div class="inner"><b>${pct}%</b><small>${score}/${QUIZ.length} bonnes</small></div>
+    </div>
+    <h2 style="font-size:24px;font-weight:800">${ok?'🎉 Félicitations !':'Presque !'}</h2>
+    <p style="color:var(--gris-500);margin:8px 0 22px">${ok?'Vous avez validé l\'examen Pneumatique. Votre certificat est prêt.':'Il faut atteindre 70% pour valider. Révisez et retentez votre chance.'}</p>
+    ${ok?
+      `<button class="btn btn-primary btn-block" onclick="closeModal();showCertif('Pneumatique',${pct})">🏆 Voir mon certificat</button>`
+      :`<button class="btn btn-primary btn-block" onclick="startQuiz()">↻ Recommencer l'examen</button>`}
+    <button class="btn btn-ghost btn-block" style="margin-top:10px" onclick="closeModal()">Fermer</button>
+  </div>`;
+}
+
+/* ---------- CERTIFICATS ---------- */
+function pageCertificats(){
+  const obtenus=[{m:'Administration / Compta / TVA',d:'28 mai 2026',s:88},{m:'Pneumatique',d:'02 juin 2026',s:84},{m:'Gestion & Management',d:'15 mai 2026',s:76}];
+  return `
+  <div class="page-head"><h1>Mes certificats</h1><p>Vos attestations de réussite, téléchargeables en PDF.</p></div>
+  <div class="grid grid-3">
+    ${obtenus.map(c=>`
+      <div class="card" style="text-align:center;cursor:pointer" onclick="showCertif('${c.m}',${c.s})">
+        <div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;display:grid;place-items:center;margin:0 auto 14px;font-size:30px">🏆</div>
+        <h3 style="font-size:15px;font-weight:700">${c.m}</h3>
+        <p style="color:var(--gris-500);font-size:13px;margin:6px 0 12px">Obtenu le ${c.d} · Score ${c.s}%</p>
+        <button class="btn btn-sm btn-outline btn-block">Voir / Télécharger PDF</button>
+      </div>`).join('')}
+    ${MODULES.filter(m=>m.progress<100).map(m=>`
+      <div class="card" style="text-align:center;opacity:.65">
+        <div style="width:64px;height:64px;border-radius:50%;background:var(--gris-100);display:grid;place-items:center;margin:0 auto 14px;font-size:30px">🔒</div>
+        <h3 style="font-size:15px;font-weight:700">${m.titre}</h3>
+        <p style="color:var(--gris-500);font-size:13px;margin:6px 0 12px">À débloquer — ${m.progress}% complété</p>
+        <button class="btn btn-sm btn-ghost btn-block" onclick="go('catalogue')">Continuer le module</button>
+      </div>`).join('')}
+  </div>`;
+}
+function showCertif(module,score){
+  const u=USERS[currentRole];
+  const name = currentRole==='collab'?'Karim Benali':u.name;
+  openModal(`
+  <div class="certif">
+    <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#e2231a" stroke-width="2.2"/><circle cx="12" cy="12" r="3.2" fill="#e2231a"/></svg>
+      <b style="letter-spacing:1px">JUMBO ACADEMY</b>
+    </div>
+    <h2>Certificat de réussite</h2>
+    <div class="big">Attestation de formation</div>
+    <p style="color:var(--gris-500)">Ce certificat est décerné à</p>
+    <div class="name">${name}</div>
+    <p style="color:var(--gris-500)">pour avoir suivi et validé avec succès le module</p>
+    <div class="mod" style="margin-top:8px">« ${module} »</div>
+    <p style="color:var(--gris-500);margin-top:14px">Score obtenu : <b style="color:var(--noir)">${score}%</b> &nbsp;·&nbsp; Délivré le ${new Date().toLocaleDateString('fr-FR',{day:'2-digit',month:'long',year:'numeric'})}</p>
+    <div style="display:flex;justify-content:space-around;margin-top:30px;font-size:12px;color:var(--gris-500)">
+      <div><div style="border-top:1px solid var(--gris-300);padding-top:6px;width:150px">Direction Jumbo Pneus</div></div>
+      <div><div style="border-top:1px solid var(--gris-300);padding-top:6px;width:150px">N° JA-2026-00${Math.floor(Math.random()*900+100)}</div></div>
+    </div>
+    <div class="seal">JUMBO<br>CERTIFIÉ<br>2026</div>
+  </div>
+  <div style="display:flex;gap:12px;justify-content:center;margin-top:20px">
+    <button class="btn btn-primary" onclick="toast('📄 Certificat téléchargé en PDF')">⬇ Télécharger le PDF</button>
+    <button class="btn btn-ghost" onclick="toast('📧 Certificat envoyé par e-mail')">📧 Envoyer par e-mail</button>
+  </div>`);
+}
+
+/* ---------- REPORTING ---------- */
+function pageReporting(){
+  return `
+  <div class="page-head" style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px">
+    <div><h1>Reporting & statistiques</h1><p>Analyse de l'engagement et de la performance ${currentRole==='admin'?'du réseau':'de votre équipe'}.</p></div>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-outline" onclick="toast('📊 Export Excel généré')">⬇ Excel</button>
+      <button class="btn btn-primary" onclick="toast('📄 Rapport PDF généré')">⬇ PDF</button>
+    </div>
+  </div>
+  <div class="grid grid-4">
+    ${statCard('🎓','#dbeafe','#2563eb','1 240','Heures de formation')}
+    ${statCard('✅','#dcfce7','#16a34a','79 %','Taux de réussite quiz')}
+    ${statCard('📅','#fef3c7','#b45309','24 j','Délai moyen / module')}
+    ${statCard('🔥','#fee2e2','#e2231a','64 %','Apprenants actifs / sem.')}
+  </div>
+  <div class="grid grid-2" style="margin-top:24px">
+    <div class="card">
+      <h2 style="font-size:17px;margin-bottom:6px">Activité hebdomadaire</h2>
+      <p style="color:var(--gris-500);font-size:13px;margin-bottom:10px">Connexions des 7 derniers jours</p>
+      <div class="bars">
+        ${[['Lun',45],['Mar',62],['Mer',58],['Jeu',71],['Ven',66],['Sam',38],['Dim',21]].map(([l,v])=>`
+          <div class="bar-col"><div class="bar" data-h="${v*2}px" style="height:0"><span>${v}</span></div><small>${l}</small></div>`).join('')}
+      </div>
+    </div>
+    <div class="card">
+      <h2 style="font-size:17px;margin-bottom:18px">Taux de réussite par module</h2>
+      ${MODULES.map(m=>{const v=[91,82,68,79,74][MODULES.indexOf(m)];return `
+        <div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span style="font-weight:600">${m.icon} ${m.titre}</span><b>${v}%</b></div>
+        <div class="progress ${v>=80?'vert':''}"><div data-w="${v}%" style="width:0;background:${v>=80?'var(--vert)':m.couleur}"></div></div></div>`;}).join('')}
+    </div>
+  </div>
+  ${currentRole==='admin'?`<div class="card" style="margin-top:24px"><h2 style="font-size:17px;margin-bottom:16px">Classement des franchises</h2>${franchiseTable(FRANCHISES)}</div>`:''}`;
+}
+
+/* ---------- ÉQUIPE ---------- */
+function pageEquipe(){
+  const title=currentRole==='admin'?'Apprenants du réseau':'Mon équipe';
+  return `
+  <div class="page-head" style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px">
+    <div><h1>${title}</h1><p>Suivi individuel de la progression et des certifications.</p></div>
+    <button class="btn btn-primary" onclick="toast('➕ Inviter un collaborateur')">+ Inviter un collaborateur</button>
+  </div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <table>
+      <thead><tr><th>Collaborateur</th><th>Progression</th><th>Modules</th><th>Certificats</th><th>Dernière activité</th><th></th></tr></thead>
+      <tbody>
+      ${TEAM.map(t=>`<tr>
+        <td><div class="u-cell"><span class="av" style="background:${t.col}">${t.av}</span><div><b>${t.n}</b><small>${t.r}</small></div></div></td>
+        <td style="min-width:140px"><div class="progress ${t.prog>=80?'vert':''}"><div data-w="${t.prog}%" style="width:0;${t.prog>=80?'background:var(--vert)':''}"></div></div><small style="color:var(--gris-500)">${t.prog}%</small></td>
+        <td>${t.modules}/5</td>
+        <td><span class="badge ${t.certifs>=4?'badge-vert':t.certifs>0?'badge-orange':'badge-gris'}">🏆 ${t.certifs}</span></td>
+        <td><small style="color:var(--gris-500)">${t.last}</small></td>
+        <td><button class="btn btn-sm btn-ghost" onclick="toast('Voir la fiche de ${t.n}')">Détail</button></td>
+      </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+/* ---------- FRANCHISES ---------- */
+function franchiseTable(list){
+  return `<table>
+    <thead><tr><th>Franchise</th><th>Ville</th><th>Responsable</th><th>Collab.</th><th>Complétion</th><th>Statut</th></tr></thead>
+    <tbody>
+    ${list.map(f=>`<tr>
+      <td><b>${f.n}</b></td><td>${f.ville}</td><td>${f.resp}</td><td>${f.collabs}</td>
+      <td style="min-width:120px"><div class="progress ${f.taux>=80?'vert':''}"><div data-w="${f.taux}%" style="width:0;${f.taux>=80?'background:var(--vert)':f.taux<50?'background:var(--orange)':''}"></div></div><small style="color:var(--gris-500)">${f.taux}%</small></td>
+      <td><span class="badge ${f.statut==='Actif'?'badge-vert':f.statut==='Nouveau'?'badge-bleu':'badge-orange'}">${f.statut}</span></td>
+    </tr>`).join('')}
+    </tbody></table>`;
+}
+function pageFranchises(){
+  return `
+  <div class="page-head" style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px">
+    <div><h1>Gestion des franchises</h1><p>42 franchises Jumbo Pneus rattachées à la plateforme.</p></div>
+    <button class="btn btn-primary" onclick="toast('➕ Nouvelle franchise')">+ Ajouter une franchise</button>
+  </div>
+  <div class="grid grid-4" style="margin-bottom:24px">
+    ${statCard('🏢','#dbeafe','#2563eb','42','Franchises')}
+    ${statCard('✅','#dcfce7','#16a34a','38','Actives')}
+    ${statCard('🆕','#dbeafe','#1e40af','3','Nouvelles')}
+    ${statCard('⚠️','#fef3c7','#b45309','1','À relancer')}
+  </div>
+  <div class="card" style="padding:0;overflow:hidden">${franchiseTable(FRANCHISES)}</div>`;
+}
+
+/* ---------- GESTION CONTENUS ---------- */
+function pageContenus(){
+  return `
+  <div class="page-head" style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px">
+    <div><h1>Gestion des contenus</h1><p>Back-office — créez et modifiez les modules, vidéos, PDF et quiz.</p></div>
+    <button class="btn btn-primary" onclick="toast('➕ Nouveau module')">+ Créer un module</button>
+  </div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <table>
+      <thead><tr><th>Module</th><th>Leçons</th><th>Vidéos</th><th>Quiz</th><th>Statut</th><th>Actions</th></tr></thead>
+      <tbody>
+      ${MODULES.map(m=>`<tr>
+        <td><div class="u-cell"><span class="av" style="background:${m.couleur};border-radius:9px">${m.icon}</span><div><b>${m.titre}</b><small>${m.niveau} · ${m.duree}</small></div></div></td>
+        <td>${m.lecons}</td>
+        <td>${m.lecons}</td>
+        <td><span class="badge badge-bleu">20 questions</span></td>
+        <td><span class="badge ${m.id==='parebrise'?'badge-orange':'badge-vert'}">${m.id==='parebrise'?'Brouillon':'Publié'}</span></td>
+        <td style="display:flex;gap:6px">
+          <button class="btn btn-sm btn-ghost" onclick="toast('✏️ Édition de ${m.titre}')">Éditer</button>
+          <button class="btn btn-sm btn-ghost" onclick="toast('👁 Aperçu')">Aperçu</button>
+        </td>
+      </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>
+  <div class="grid grid-3" style="margin-top:24px">
+    <div class="card"><h2 style="font-size:15px;margin-bottom:6px">🎥 Vidéothèque</h2><p style="color:var(--gris-500);font-size:14px;margin-bottom:14px">58 vidéos pédagogiques hébergées.</p><button class="btn btn-sm btn-outline btn-block" onclick="toast('Ouvrir la vidéothèque')">Gérer les vidéos</button></div>
+    <div class="card"><h2 style="font-size:15px;margin-bottom:6px">📄 Bibliothèque PDF</h2><p style="color:var(--gris-500);font-size:14px;margin-bottom:14px">34 supports et fiches techniques.</p><button class="btn btn-sm btn-outline btn-block" onclick="toast('Ouvrir la bibliothèque')">Gérer les PDF</button></div>
+    <div class="card"><h2 style="font-size:15px;margin-bottom:6px">❓ Banque de questions</h2><p style="color:var(--gris-500);font-size:14px;margin-bottom:14px">100 questions de quiz et d'examen.</p><button class="btn btn-sm btn-outline btn-block" onclick="toast('Ouvrir l\\'éditeur de quiz')">Gérer les quiz</button></div>
+  </div>`;
+}
+
+/* ============================================================
+   UTILITAIRES UI
+============================================================ */
+function openModal(html){document.getElementById('modal-inner').innerHTML=html;document.getElementById('modal').classList.add('open');}
+function closeModal(){document.getElementById('modal').classList.remove('open');}
+let toastT;
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600);}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+</script>
+</body>
+</html>
